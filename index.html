@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análisis de abandono de clientes | Telecomunicaciones</title>
+<style>
+:root{--ink:#17212b;--muted:#5c6873;--line:#dce3e8;--accent:#155eef;--bg:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#102a43;color:white;padding:48px 7vw}header p{color:#d9e2ec;max-width:760px}
+main{max-width:1100px;margin:30px auto;padding:0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card,section{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px}
+.metric{font-size:30px;font-weight:700;color:var(--accent)}.muted{color:var(--muted)}
+figure{margin:18px 0}figure img{width:100%;max-width:850px;border:1px solid var(--line);border-radius:8px}h2{font-size:22px}
+footer{padding:30px 7vw;color:var(--muted);font-size:14px}
+</style></head><body>
+<header><h1>¿Qué factores se relacionan con el abandono de clientes?</h1>
+<p>Análisis descriptivo del dataset público Telco Customer Churn de IBM. El objetivo es identificar segmentos que podrían requerir acciones de retención.</p></header>
+<main>
+<section><h2>Resumen ejecutivo</h2><p id="status" class="muted">Cargando resultados generados por el análisis en Python…</p>
+<div class="grid">
+<div class="card"><div class="muted">Clientes analizados</div><div class="metric" id="n">—</div></div>
+<div class="card"><div class="muted">Tasa de abandono</div><div class="metric" id="rate">—</div></div>
+<div class="card"><div class="muted">Antigüedad mediana</div><div class="metric" id="tenure">—</div></div>
+<div class="card"><div class="muted">Cargo mensual promedio</div><div class="metric" id="charge">—</div></div>
+</div></section>
+<section><h2>1. Abandono según contrato</h2><p>Compara la proporción de clientes que abandonaron el servicio en cada modalidad contractual.</p><figure><img src="outputs/figures/01_churn_contrato.png" alt="Abandono por contrato"></figure></section>
+<section><h2>2. Abandono según antigüedad</h2><p>Permite observar si el abandono se concentra en clientes con menor o mayor permanencia.</p><figure><img src="outputs/figures/02_churn_antiguedad.png" alt="Abandono por antigüedad"></figure></section>
+<section><h2>3. Cargos mensuales y abandono</h2><p>Compara la distribución de cargos mensuales entre clientes que abandonaron y quienes permanecieron.</p><figure><img src="outputs/figures/03_cargos_mensuales.png" alt="Cargos mensuales por churn"></figure></section>
+<section><h2>Hallazgos principales</h2><ul id="findings"><li>Los resultados aparecerán cuando se ejecute el análisis.</li></ul></section>
+<section><h2>Fuente y metodología</h2><p>Fuente: <a href="https://github.com/IBM/telco-customer-churn-on-icp4d">IBM Telco Customer Churn</a>. Los indicadores y gráficos son generados por el script Python del repositorio. La muestra corresponde a una empresa ficticia y no representa a Integratel ni al mercado peruano.</p></section>
+</main><footer>Proyecto académico · Fundamentos de Ciencia de Datos · ISIL · 2026-20</footer>
+<script>
+fetch('outputs/results.json').then(r=>{if(!r.ok)throw new Error('No se encontró outputs/results.json');return r.json()})
+.then(d=>{
+document.getElementById('status').textContent='Resultados cargados desde el procesamiento reproducible en Python.';
+document.getElementById('n').textContent=d.rows_after.toLocaleString('es-PE');
+document.getElementById('rate').textContent=d.churn_rate.toFixed(1)+'%';
+document.getElementById('tenure').textContent=d.tenure_median.toFixed(1)+' meses';
+document.getElementById('charge').textContent='US$ '+d.monthly_mean.toFixed(2);
+document.getElementById('findings').innerHTML=
+`<li>La tasa general de abandono es ${d.churn_rate.toFixed(1)}%.</li>
+<li>El tipo de contrato con mayor abandono es ${d.highest_contract} (${d.highest_contract_rate.toFixed(1)}%).</li>
+<li>El grupo de antigüedad con mayor abandono es ${d.highest_tenure_group} (${d.highest_tenure_rate.toFixed(1)}%).</li>`;
+}).catch(e=>{document.getElementById('status').textContent='Ejecuta primero: python src/analisis.py. '+e.message;});
+</script></body></html>

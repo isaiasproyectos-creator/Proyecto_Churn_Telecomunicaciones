@@ -1,0 +1,13 @@
+{
+  "rows_before": 7043,
+  "rows_after": 7043,
+  "missing_totalcharges": 11,
+  "churn_rate": 26.536987079369588,
+  "tenure_median": 29.0,
+  "monthly_mean": 64.76169246059918,
+  "highest_contract": "Month-to-month",
+  "highest_contract_rate": 42.70967741935484,
+  "highest_tenure_group": "0–12 meses",
+  "highest_tenure_rate": 47.438243366880144,
+  "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
+}
